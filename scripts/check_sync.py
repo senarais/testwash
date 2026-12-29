@@ -43,6 +43,10 @@ def main() -> int:
                 f"server.json package {pkg.get('identifier')!r} version is {pkg.get('version')!r}, expected {version!r}"
             )
 
+    root_pkg = json.loads(read_text("package.json"))
+    if root_pkg.get("version") != version:
+        errors.append(f"package.json version is {root_pkg.get('version')!r}, expected {version!r}")
+
     npm_pkg = json.loads(read_text("wrappers/npm/package.json"))
     if npm_pkg.get("version") != version:
         errors.append(f"wrappers/npm/package.json version is {npm_pkg.get('version')!r}, expected {version!r}")
